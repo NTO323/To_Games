@@ -1,0 +1,168 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0c5f35;
+    height:100vh;
+    overflow:hidden;
+}
+
+.game-board{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:20px;
+}
+
+.enemy-zone{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    height:120px;
+}
+
+.player-zone{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    min-height:140px;
+}
+
+.center-zone{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+}
+
+.card{
+    width:70px;
+    height:100px;
+    border-radius:10px;
+    color:white;
+    font-weight:bold;
+    font-size:26px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:.2s;
+    user-select:none;
+}
+
+.card{
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.card:hover{
+    transform:
+        translateY(-15px)
+        scale(1.08);
+
+    box-shadow:
+        0 10px 20px rgba(0,0,0,.35);
+}
+.playing-card{
+    position:fixed;
+    z-index:9999;
+    pointer-events:none;
+
+    transition:
+        left .35s ease,
+        top .35s ease,
+        transform .35s ease;
+}
+#discard{
+    position:relative;
+    width:140px;
+    height:180px;
+}
+
+.discard-card{
+    position:absolute;
+    left:50%;
+    top:50%;
+
+    transform-origin:center center;
+
+    transition:all .3s ease;
+}
+.back{
+    background:#111;
+    border:3px solid white;
+}
+
+.red{
+    background:#d62828;
+}
+
+.blue{
+    background:#1976d2;
+}
+
+.green{
+    background:#2e7d32;
+}
+
+.yellow{
+    background:#f9a825;
+    color:black;
+}
+
+.center-card{
+    width:90px;
+    height:130px;
+}
+
+.deck{
+    background:#222;
+    border:3px solid white;
+}
+
+.info{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+.unplayable{
+    opacity:0.4;
+    filter:grayscale(100%);
+    cursor:not-allowed;
+}
+
+.unplayable:hover{
+    transform:none;
+}
+#timer{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    text-align:center;
+    margin-top:10px;
+}
+@media(max-width:700px){
+
+.card{
+    width:55px;
+    height:85px;
+    font-size:20px;
+}
+
+.center-card{
+    width:75px;
+    height:110px;
+}
+}

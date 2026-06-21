@@ -1,0 +1,52 @@
+
+
+#counterBox {
+    position: absolute;
+
+  left: 50%;
+  top: 50%;
+transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+}
+
+button {
+    padding: 8px 14px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#count {
+    min-width: 50px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+
+#message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+  text-shadow: 3px 3px 6px black;
+}
+
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
