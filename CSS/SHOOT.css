@@ -8,6 +8,28 @@
   font-size: 48px;
   font-weight: bold;
   text-align: center;
-  color: white;
+   color: rgb(243, 188, 36);
   text-shadow: 3px 3px 6px black;
 }
+
+.cont_mun{
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.resteennemis{
+
+    position: absolute;
+    display: flex;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  align-items: center;
+}
+
+#enemiesLeft{
+  font-size: 20px;
+}
+

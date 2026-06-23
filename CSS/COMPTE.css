@@ -1,21 +1,42 @@
-
+@font-face {
+  font-family: "Pixeled";
+  src: url("../CSS/Pixeled.ttf") format("truetype");
+}
 
 #counterBox {
     position: absolute;
-
-  left: 50%;
-  top: 50%;
-transform: translate(-50%, -50%);
+    top: 750px;
+    width: 100%;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     
 }
 
 button {
-    padding: 8px 14px;
-    font-size: 20px;
+    border: none;
+    border-radius: none;
+    width: auto;
+    height: 40px;
+    padding: 20px;
+    font-size: 16px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    background-color: rgb(243, 188, 36);
     cursor: pointer;
+    font-family: "Pixeled", Arial, sans-serif;
+    -webkit-box-shadow: 0px 5px 0px 5px #000000; 
+box-shadow: 0px 5px 0px 5px #000000;
+}
+
+button:hover{
+    color:rgb(243, 188, 36) ;
+    background-color: #000000;
+        -webkit-box-shadow: 0px 5px 0px 5px rgb(243, 188, 36); 
+box-shadow: 0px 5px 0px 5px rgb(243, 188, 36);
+    
 }
 
 #count {
@@ -23,7 +44,7 @@ button {
     text-align: center;
     font-size: 28px;
     font-weight: bold;
-    color: white;
+    color: rgb(243, 188, 36);
 }
 
 

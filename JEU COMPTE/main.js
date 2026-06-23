@@ -1,8 +1,38 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+const params = new URLSearchParams(window.location.search);
+const difficulty = params.get("difficulty") || "easy";
 
 const BASE_WIDTH = 360;
 const BASE_HEIGHT = 640;
+
+let gameTime;
+let spawnDelay;
+let speedMultiplier;
+let extraFlashRobots;
+
+switch (difficulty) {
+
+  case "medium":
+    gameTime = 30;
+    spawnDelay = 380;
+    speedMultiplier = 1.25;
+    extraFlashRobots = 1; // 4 total
+    break;
+
+  case "hard":
+    gameTime = 35;
+    spawnDelay = 320;
+    speedMultiplier = 1.5;
+    extraFlashRobots = 2; // 5 total
+    break;
+
+  default: // easy
+    gameTime = 25;
+    spawnDelay = 450;
+    speedMultiplier = 1;
+    extraFlashRobots = 0;
+}
 
 function resize() {
     const scale = Math.min(
@@ -110,8 +140,8 @@ const square = {
     size: size,
     y: canvas.height * layer.y,
     speed: isFast
-        ? random(18,25)
-        : random(layer.speedMin,layer.speedMax),
+    ? random(18,25) * speedMultiplier
+    : random(layer.speedMin,layer.speedMax) * speedMultiplier,
     direction: direction,
     fast: isFast,
     frame: 0,
@@ -151,7 +181,7 @@ fastSquaresRemaining = 3;
     gameRunning = true;
     spawnEnabled = true;
 
-    let timeLeft = 25;
+    let timeLeft = gameTime;
     timerDisplay.textContent = timeLeft;
 
     const timerInterval = setInterval(()=>{
@@ -181,15 +211,16 @@ fastSquaresRemaining = 3;
 
     },1000);
 
-    const spawnInterval = setInterval(()=>{
+    let spawnInterval = null;
+    spawnInterval = setInterval(() => {
 
-        if(!spawnEnabled) return;
+    if (!spawnEnabled) return;
 
-        if(Math.random() < 0.8){
-            spawnSquare();
-        }
+    if (Math.random() < 0.8) {
+        spawnSquare();
+    }
 
-    },450);
+}, spawnDelay);
 }
 
 function drawBackground(){

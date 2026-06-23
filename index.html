@@ -12,33 +12,129 @@
 
 <div class="container">
 
-  <h1>🎮 Choisis ton jeu</h1>
+    <h1>Bonjour player</h1>
 
-  <div class="grid">
+    <div class="grid">
 
-    <a class="card" href="./JEU COMPTE/compte.html">
-      <h2>Compteur</h2>
-      <p>Jeu de calcul et rapidité</p>
-    </a>
+        <div class="card card1"
+             data-link="./JEU COMPTE/compte.html"
+             data-bg="./IMG/01.jpg">
 
-    <a class="card" href="./JEU DOODLE/doodle.html">
-      <h2>Doodle</h2>
-      <p>Plateformes et réflexes</p>
-    </a>
+            <h2>Compteur</h2>
+            <p>Jeu de calcul et rapidité</p>
 
-    <a class="card" href="./JEU RUN/run.html">
-      <h2>Run</h2>
-      <p>Course infinie et obstacles</p>
-    </a>
+            <img src="./IMG/07ROBOT2R.png" class="character">
+        </div>
 
-    <a class="card" href="./JEU SHOOT/shoot.html">
-      <h2>Shoot</h2>
-      <p>Tir et défense</p>
-    </a>
+        <div class="card card3"
+             data-link="./JEU RUN/run.html"
+             data-bg="./IMG/03.jpg">
 
-  </div>
+            <h2>Run</h2>
+            <p>Course infinie et obstacles</p>
+
+            <img src="./IMG/08PLAYER.png" class="character run">
+        </div>
+
+        <div class="card card4"
+             data-link="./JEU SHOOT/shoot.html"
+             data-bg="./IMG/04.jpg">
+
+            <h2>Shoot</h2>
+            <p>Tir et défense</p>
+
+            <img src="./IMG/09RAPTOR1.png" class="character">
+        </div>
+
+    </div>
 
 </div>
+
+<div id="difficultyBox">
+
+    <div id="difficultyContent">
+
+        <h2>Choisir une difficulté</h2>
+
+        <div class="choices">
+
+            <a id="easy" class="choice">
+                <h3>Facile</h3>
+                <p>Pour découvrir le jeu</p>
+            </a>
+
+            <a id="medium" class="choice">
+                <h3>Moyen</h3>
+                <p>Équilibré</p>
+            </a>
+
+            <a id="hard" class="choice">
+                <h3>Difficile</h3>
+                <p>Pour les experts</p>
+            </a>
+
+        </div>
+
+        <button id="closeBtn">Retour</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const popup = document.getElementById("difficultyBox");
+const content = document.getElementById("difficultyContent");
+
+const easy = document.getElementById("easy");
+const medium = document.getElementById("medium");
+const hard = document.getElementById("hard");
+
+document.querySelectorAll(".card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const link = card.dataset.link;
+        const bg = card.dataset.bg;
+
+        content.style.backgroundImage = `
+            linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+            url('${bg}')
+        `;
+
+        easy.href = `${link}?difficulty=easy`;
+        medium.href = `${link}?difficulty=medium`;
+        hard.href = `${link}?difficulty=hard`;
+
+        popup.style.display = "flex";
+
+        /* bloque le scroll de la page */
+        document.body.style.overflow = "hidden";
+    });
+
+});
+
+document.getElementById("closeBtn").addEventListener("click", () => {
+
+    popup.style.display = "none";
+
+    /* réactive le scroll */
+    document.body.style.overflow = "auto";
+});
+
+popup.addEventListener("click", e => {
+
+    if (e.target === popup) {
+
+        popup.style.display = "none";
+
+        /* réactive le scroll */
+        document.body.style.overflow = "auto";
+    }
+
+});
+
+</script>
 
 </body>
 </html>

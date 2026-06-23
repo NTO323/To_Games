@@ -1,5 +1,6 @@
 const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
-
+const params = new URLSearchParams(window.location.search);
+const difficulty = params.get("difficulty") || "medium";
 const BASE_WIDTH = 400;
 const BASE_HEIGHT = 700;
 
@@ -7,7 +8,9 @@ canvas.width = BASE_WIDTH;
 canvas.height = BASE_HEIGHT;
 
 let gameOver=false,distance=0,time=25;
-let normalPlayerSpeed=8,normalObstacleSpeed=10;
+let normalPlayerSpeed = 8;
+let normalObstacleSpeed;
+let spawnThreshold;
 let playerSpeed=8,obstacleSpeed=7;
 let slowed=false,slowTimer=0,hitAnim=0;
 let player={lane:1,x:0,y:500,width:70,height:70};
@@ -18,6 +21,7 @@ let boostTime=2;
 let speedAnim=0;
 let recoverySpeed=0;
 let targetX=200;
+let trailParticles = [];
 player.x=lanes[player.lane]-player.width/2;
 targetX=player.x;
 let playerImg=new Image();
@@ -26,7 +30,29 @@ playerImg.src="../IMG/08PLAYER.png";
 let obstacleImg = new Image();
 obstacleImg.src = "../IMG/08COLISION.png";
 
+function setDifficulty() {
+    switch(difficulty) {
+        case "easy":
+            normalObstacleSpeed = 4;
+            spawnThreshold = 450;
+            break;
 
+        case "medium":
+            normalObstacleSpeed = 7;
+            spawnThreshold = 300;
+            break;
+
+        case "hard":
+            normalObstacleSpeed = 11;
+            spawnThreshold = 180;
+            break;
+
+        default:
+            normalObstacleSpeed = 7;
+            spawnThreshold = 300;
+    }
+}
+setDifficulty();
 function resize() {
     const scale = Math.min(
         window.innerWidth / BASE_WIDTH,
@@ -100,7 +126,7 @@ if(!slowed){
 
 }
 playerSpeed=normalPlayerSpeed+boostPower;
-obstacleSpeed=normalObstacleSpeed+(boostPower*3);
+obstacleSpeed=normalObstacleSpeed+(boostPower*2);
 
 if(slowed){
 slowTimer-=1/60;
@@ -127,11 +153,10 @@ document.getElementById("time").innerHTML=Math.ceil(time);
 player.x+=(targetX-player.x)*0.35;
 spawn+=obstacleSpeed;
 
-if(spawn>300){
-createObstacle();
-spawn=0;
+if (spawn > spawnThreshold) {
+    createObstacle();
+    spawn = 0;
 }
-
 obstacles.forEach(o=>{
 o.y+=obstacleSpeed;
 o.angle += o.rotationSpeed;
@@ -157,6 +182,19 @@ if(time<=0&&distance<200){
 gameOver=true;
 alert("💥 Temps écoulé !");
 }
+trailParticles.push({
+    x: player.x + player.width / 2 + (Math.random() * 16 - 8),
+    y: player.y + player.height - 5,
+    size: Math.random() * 1 + 0.5,
+    life: 25
+});
+
+trailParticles.forEach(p => {
+    p.y += 2;
+    p.life--;
+});
+
+trailParticles = trailParticles.filter(p => p.life > 0);
 
 draw();
 requestAnimationFrame(update);
@@ -201,48 +239,80 @@ star.y=0;
 star.x=Math.random()*BASE_WIDTH;
 }
 
-ctx.fillStyle="white";
-ctx.fillRect(
-star.x,
-star.y,
-star.size,
-star.size
+const stretch = speedAnim * 2; // 0 → 8 pixels environ
+
+ctx.strokeStyle = "white";
+ctx.lineWidth = star.size;
+
+ctx.beginPath();
+ctx.moveTo(star.x, star.y);
+ctx.lineTo(
+    star.x,
+    star.y + star.size + stretch
 );
+ctx.stroke();
+
+});
+trailParticles.forEach(p => {
+
+    const alpha = p.life / 25;
+
+    ctx.strokeStyle = `rgba(255,255,120,${alpha})`;
+    ctx.fillStyle = `rgba(255,255,120,${alpha})`;
+
+    const stretch = boostPower * 1.5;
+
+    if(stretch < 1){
+
+        ctx.beginPath();
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+
+    }else{
+
+        ctx.lineWidth = p.size;
+
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+
+        ctx.lineTo(
+            p.x,
+            p.y + stretch
+        );
+
+        ctx.stroke();
+
+    }
 
 });
 
-if(speedAnim > 0){
+if(slowed){
 
-ctx.strokeStyle = "rgba(255,255,255,0.35)";
-ctx.lineWidth = 1;
+    const blink = Math.sin(Date.now() * 0.02);
 
-for(let i=0;i<6;i++){
+    ctx.globalAlpha = blink > 0 ? 1 : 0.2;
 
-let x = Math.random()*BASE_WIDTH;
-let y = Math.random()*BASE_HEIGHT;
+}else{
 
-ctx.beginPath();
-ctx.moveTo(x,y);
-
-ctx.lineTo(
-x,
-y + 4 + speedAnim*2
-);
-
-ctx.stroke();
-
-}
+    ctx.globalAlpha = 1;
 
 }
 
 ctx.drawImage(
-playerImg,
-player.x,
-player.y,
-player.width,
-player.height
+    playerImg,
+    player.x,
+    player.y,
+    player.width,
+    player.height
 );
 
+ctx.globalAlpha = 1;
 obstacles.forEach(o=>{
 
 ctx.save();
@@ -272,9 +342,7 @@ ctx.fillStyle="rgba(255,0,0,0.25)";
 ctx.fillRect(0,0,BASE_WIDTH,BASE_HEIGHT);
 }
 
-ctx.fillStyle="white";
-ctx.font="18px Arial";
-ctx.fillText("Objectif : 200m",120,40);
+
 }
 
 update();
